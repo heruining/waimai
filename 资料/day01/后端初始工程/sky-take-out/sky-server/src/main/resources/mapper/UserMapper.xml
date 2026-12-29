@@ -8,4 +8,28 @@
         insert into user (openid,name,phone,sex,id_number,avatar,create_time)
         values (#{openid}, #{name}, #{phone}, #{sex}, #{idNumber}, #{avatar}, #{createTime})
     </insert>
+    <select id="sumUserIdsByCriteria" resultType="java.lang.Double">
+        select sum(id)
+        from user
+        <where>
+            <if test="begin !=null">
+               and create_time &gt;#{begin}
+            </if>
+            <if test="end !=null">
+                and create_time &lt;#{end}
+            </if>
+        </where>
+    </select>
+    <select id="countUsersByCriteria" resultType="java.lang.Integer">
+        select count(*)
+        from user
+        <where>
+            <if test="begin != null">
+                and create_time &gt;= #{begin}
+            </if>
+            <if test="end != null">
+                and create_time &lt;= #{end}
+            </if>
+        </where>
+    </select>
 </mapper>
